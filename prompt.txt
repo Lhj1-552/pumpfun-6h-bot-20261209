@@ -1,0 +1,21 @@
+再帮我参加几个竞赛，能参加的都参加了
+
+Build a deterministic paper-trading bot for the make.fun bounty
+"Pump.fun 6H Paper Bot Sprint" (u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8,
+pumpfun-replay/v2, 10 SOL paper money, ranked by net PnL, fee $0).
+
+Design from the kit's dev-window backtests: a launch sniper with a rug filter —
+buy only fresh launches (age <= 10 slots, real SOL >= 1) where the creator bought
+0.3-2.5 SOL in the create slot, at least 3 distinct non-creator buyers joined,
+the creator has not sold, and outside selling is small; 0.05 SOL first buy (never
+below 0.01 SOL so every round trip counts toward the 20-coin guardrail), one 0.04
+SOL add if the price is up 5% two slots later with net inflow still positive;
+sell everything 10 slots after the first buy filled, with a +100% take-profit and
+-20% stop-loss as backstops and an immediate exit if the creator sells. Loosen the
+filter (2 buyers, 0.5 SOL) after 3 hours of block time if fewer than 12 coins have
+traded, so the run still clears 20 coins in a 6-hour final window.
+
+Ship main.ts (entrypoint, Node 22, no dependencies), strategy.ts, the SDK shim
+vendored in vendor/makefun-bot.ts, MIT LICENSE, and this README. No wallet, key,
+or network at run time; deterministic (no clock, no randomness) so the two graded
+executions match byte for byte.
